@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.4 — 2026-11-30
+
+fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.
+
 ## Nepublicat
 
 - Subtitrări: aspect implicit pe două straturi — originalul rămâne jos (text îngroșat pe bandă neagră), iar traducerea automată în limba aleasă apare sus, într-un chenar închis (mărimea urmează reglajul A−/A/A+/A++ din Straturi). Când subtitrarea e deja în limba aleasă, se vede doar cea de jos.
