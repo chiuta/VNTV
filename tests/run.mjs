@@ -125,8 +125,8 @@ await test("Subtitrări traduse (română, prin LibreTranslate)", async () => {
   // fiecare element se așteaptă separat: subtitrarea se schimbă la fiecare replică, deci nu pot fi traduse amândouă în același cadru
   await until(page, () => /^\[ro\]/.test($("#nowt").textContent)).catch(() => {});
   const title = await page.textContent("#nowt");
-  await until(page, () => /^\[ro\]/.test($("#subt").textContent)).catch(() => {});
-  const sub = await page.textContent("#subt");
+  await until(page, () => /^\[ro\]/.test($("#subt2").textContent)).catch(() => {});
+  const sub = await page.textContent("#subt2");
   ok(/^\[ro\]/.test(sub), "subtitrarea nu e tradusă: „" + sub + "”");
   ok(/^\[ro\]/.test(title), "titlul nu e tradus: „" + title + "”");
   ok(log.translate > 0, "LibreTranslate nu a fost apelat");

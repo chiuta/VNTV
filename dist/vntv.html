@@ -6601,7 +6601,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 <meta name="app-offline" content="parțial: se deschide offline, dar fără videoneat.com și videos.trom.tf nu are ce reda">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ESbwsbE2f+VEd03UvtksBTKl4aB/FF1n8LLBzbpsV8o=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-pcz/8Y1gtHZZgyJyEhN9sEh/PVH6EjuM7ft7gzmfEpU=' 'sha256-RIm1lwLR98nNM3fkpqbz6WDzRqfaSWCKaQdBOzYBvuI=' 'sha256-dJOurBOO4T/1jDfRPY9fMQ5XlDMyiZSCDMlQofqFTyM='; style-src 'unsafe-inline'; font-src data:; img-src https: http: data: blob:; media-src https: http: blob: data:; connect-src https: http:; frame-src https:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ESbwsbE2f+VEd03UvtksBTKl4aB/FF1n8LLBzbpsV8o=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-pcz/8Y1gtHZZgyJyEhN9sEh/PVH6EjuM7ft7gzmfEpU=' 'sha256-RIm1lwLR98nNM3fkpqbz6WDzRqfaSWCKaQdBOzYBvuI=' 'sha256-tmAQNk6t/F5IeSrSA3CcAbUNERDPXCoRDcX+Aq+5eYY='; style-src 'unsafe-inline'; font-src data:; img-src https: http: data: blob:; media-src https: http: blob: data:; connect-src https: http:; frame-src https:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7023,8 +7023,14 @@ body:not(.touch) .touch-only{display:none!important}
 .livebtn[hidden]{display:none}
 #subs{left:50%;transform:translateX(-50%);bottom:calc(64px + var(--safe-b));max-width:min(900px,86vw);text-align:center;opacity:0;transition:opacity .2s}
 #subs.on{opacity:1}
-#subs span{display:inline;white-space:pre-line;background:rgba(0,0,0,.72);color:#fff;font:600 clamp(15px,2.1vw,26px)/1.35 var(--ui);
+#subs span{display:inline;white-space:pre-line;background:rgba(0,0,0,.8);color:#fff;font:700 clamp(15px,2.1vw,26px)/1.35 var(--ui);
   padding:.12em .45em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:0 1px 2px #000}
+/* traducerea automată în limba aleasă: chenar închis, sus la mijloc */
+#subs2{left:50%;transform:translateX(-50%);top:calc(20px + var(--safe-t));width:max-content;max-width:min(560px,86vw);opacity:0;transition:opacity .2s}
+#subs2.on{opacity:1}
+#subs2 span{display:block;white-space:pre-line;background:rgba(36,36,33,.94);color:#fff;font:400 clamp(13px,1.15vw,17px)/1.45 var(--ui);
+  padding:.95em 1.5em;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+body:not(.ov-subs) #subs2{opacity:0}
 body:not(.ov-subs) #subs{opacity:0}
 body:not(.ov-ticker) #subs{bottom:calc(24px + var(--safe-b))}
 body.ui #subs{bottom:calc(128px + var(--safe-b))}
@@ -7100,8 +7106,11 @@ details.adv summary{cursor:pointer;color:var(--mut);font-size:13px}
 #p2pnote[hidden]{display:none}
 .kiosk #p2pnote{display:none!important}
 .subs-s #subs span{font-size:clamp(13px,1.6vw,20px)}
+.subs-s #subs2 span{font-size:clamp(12px,1vw,14px)}
 .subs-l #subs span{font-size:clamp(19px,2.8vw,34px)}
+.subs-l #subs2 span{font-size:clamp(15px,1.5vw,22px)}
 .subs-xl #subs span{font-size:clamp(23px,3.6vw,44px);background:rgba(0,0,0,.85)}
+.subs-xl #subs2 span{font-size:clamp(18px,1.9vw,28px)}
 .more-set{margin-top:18px;width:100%;justify-content:center}
 /* subtitrările urcă deasupra benzii cu titlul cât timp aceasta e afișată */
 body.lower-on #subs{bottom:calc(210px + var(--safe-b))}
@@ -7186,6 +7195,7 @@ input[type=range]{min-height:24px}
   <div id="clock" class="ov"><span class="live" id="livelab">ON AIR</span><span class="t" id="clk">--:--</span></div>
   <div id="bug" class="ov"><div class="vntv"><span class="vn">VN</span><span class="tv">TV</span></div><div class="chn" id="bugch"></div></div>
 
+  <div id="subs2" class="ov" aria-live="off"><span id="subt2"></span></div>
   <div id="subs" class="ov" aria-live="off"><span id="subt"></span></div>
   <div id="lower" class="ov"><div class="tag" id="ltag">VNTV</div><div class="box"><h1 id="ltitle">VNTV — VideoNeat Television</h1><div class="m" id="lmeta"></div></div></div>
   <div id="upnext" class="ov" data-it="skipNext"><div class="th" id="unth"></div><div><small id="uncount"></small><b id="untitle"></b></div></div>
@@ -8342,7 +8352,7 @@ $("#eSkip").onclick = () => { hideErr(); next(); };
    în limba aleasă. Se afișează ca strat propriu, deci merg și în modul direct, și în P2P.
    ===================================================================== */
 const SUB = { cues:[], lang:null, tok:0, last:null, avail:[] };
-function subsReset(){ SUB.cues = []; SUB.lang = null; SUB.last = null; SUB.avail = []; $("#subt").textContent = ""; $("#subs").classList.remove("on"); }
+function subsReset(){ SUB.cues = []; SUB.lang = null; SUB.last = null; SUB.avail = []; $("#subt").textContent = ""; $("#subs").classList.remove("on"); $("#subt2").textContent = ""; $("#subs2").classList.remove("on"); }
 async function loadSubs(it){
   const tok = ++SUB.tok;
   if (!O.subs || !it.v) return;
@@ -8371,12 +8381,24 @@ function toggleSubs(){
   if (isOpen("layers")) renderLayers();
   toast(t(O.subs ? "subsOn" : "subsOff"), 1800);
 }
+/* Aspect implicit: originalul rămâne jos (text îngroșat pe bandă neagră), iar traducerea automată în limba aleasă apare sus, într-un chenar închis.
+   Dacă subtitrarea e deja în limba aleasă, se vede doar cea de jos. */
 function subsAt(time){
-  const el = $("#subs");
-  if (!O.subs || !SUB.cues.length){ if (SUB.last !== null){ SUB.last = null; $("#subt").textContent = ""; el.classList.remove("on"); } return; }
+  const el = $("#subs"), el2 = $("#subs2");
+  if (!O.subs || !SUB.cues.length){
+    if (SUB.last !== null){ SUB.last = null; $("#subt").textContent = ""; $("#subt2").textContent = ""; el.classList.remove("on"); el2.classList.remove("on"); }
+    return;
+  }
   const c = SUB.cues.find(x => time >= x.start && time < x.end);
-  const txt = c ? (SUB.lang === P.lang ? c.text : (SUB.lang === "en" ? tr(c.text) : c.text)) : "";
-  if (txt !== SUB.last){ SUB.last = txt; $("#subt").textContent = txt; el.classList.toggle("on", !!txt); }
+  const txt = c ? c.text : "";
+  let tx2 = c && SUB.lang === "en" && P.lang !== "en" ? tr(c.text) : "";
+  if (tx2 === txt) tx2 = "";                       // traducerea nu e gata încă (sau motorul e oprit): nu se repetă originalul
+  const key = txt + "\u0001" + tx2;
+  if (key !== SUB.last){
+    SUB.last = key;
+    $("#subt").textContent = txt; el.classList.toggle("on", !!txt);
+    $("#subt2").textContent = tx2; el2.classList.toggle("on", !!tx2);
+  }
 }
 
 /* ---- 56-share.js ---- */

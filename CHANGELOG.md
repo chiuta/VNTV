@@ -1,5 +1,9 @@
 # Changelog
 
+## Nepublicat
+
+- Subtitrări: aspect implicit pe două straturi — originalul rămâne jos (text îngroșat pe bandă neagră), iar traducerea automată în limba aleasă apare sus, într-un chenar închis (mărimea urmează reglajul A−/A/A+/A++ din Straturi). Când subtitrarea e deja în limba aleasă, se vede doar cea de jos.
+
 ## 3.1.3 — 2026-11-20
 
 - fff-kit 1.8.1: când `localStorage`/`sessionStorage` aruncă sau lipsesc (cookie-uri și date de site blocate, WebView fără stocare, `<iframe sandbox>`), kitul pune în loc o stocare în memorie, iar pagina pornește în loc să se oprească; datele nu se păstrează după închiderea paginii
