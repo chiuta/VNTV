@@ -172,7 +172,7 @@ Publicare pe GitHub Pages: `Settings → Pages → Source: GitHub Actions`; work
 
 ## Licență
 
-MIT, vezi [LICENSE](LICENSE). Fontul încorporat Oswald este sub SIL Open Font License 1.1 (`src/fonts/OFL-Oswald.txt`, detalii în [NOTICE.md](NOTICE.md)).
+Apache-2.0, vezi [LICENSE](LICENSE). Fontul încorporat Oswald este sub SIL Open Font License 1.1 (`src/fonts/OFL-Oswald.txt`, detalii în [NOTICE.md](NOTICE.md)).
 
 ## Autor
 
@@ -180,7 +180,7 @@ Alexio — Alexandru-Ionuț Chiuță, contact: alexio@trom.tf
 
 ## Rezumat
 
-VNTV este un canal TV științific non-stop, fără comerț, construit din colecția de trailere VideoNeat.com: o aplicație web într-un singur fișier (canale „în direct” sincronizate, ghid TV, navigare, subtitrări, 8 limbi), un plugin WordPress care publică catalogul ca JSON și un addon Stremio. Fără conturi, cookie-uri sau analitice; implicit contactează doar videoneat.com și videos.trom.tf (în modul P2P și alți spectatori). Setările și favoritele rămân în localStorage al browserului. Licență MIT.
+VNTV este un canal TV științific non-stop, fără comerț, construit din colecția de trailere VideoNeat.com: o aplicație web într-un singur fișier (canale „în direct” sincronizate, ghid TV, navigare, subtitrări, 8 limbi), un plugin WordPress care publică catalogul ca JSON și un addon Stremio. Fără conturi, cookie-uri sau analitice; implicit contactează doar videoneat.com și videos.trom.tf (în modul P2P și alți spectatori). Setările și favoritele rămân în localStorage al browserului. Licență Apache-2.0.
 
 ---
 Vezi [CHANGELOG.md](CHANGELOG.md).

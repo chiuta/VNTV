@@ -165,7 +165,7 @@ The addon contacts `www.videoneat.com` and `videos.trom.tf` (and the hosts you c
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Embedded font: Oswald, SIL OFL 1.1 (`src/fonts/OFL-Oswald.txt`, details in [NOTICE.md](NOTICE.md)).
+Apache-2.0, see [LICENSE](LICENSE). Embedded font: Oswald, SIL OFL 1.1 (`src/fonts/OFL-Oswald.txt`, details in [NOTICE.md](NOTICE.md)).
 
 ## Build and test
 

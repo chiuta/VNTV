@@ -136,7 +136,7 @@ A kódban ellenőrizve:
 
 ## Licenc
 
-MIT, lásd [LICENSE](LICENSE). Beágyazott betűtípus: Oswald, SIL OFL 1.1 (`src/fonts/OFL-Oswald.txt`, részletek a [NOTICE.md](NOTICE.md) fájlban).
+Apache-2.0, lásd [LICENSE](LICENSE). Beágyazott betűtípus: Oswald, SIL OFL 1.1 (`src/fonts/OFL-Oswald.txt`, részletek a [NOTICE.md](NOTICE.md) fájlban).
 
 ## Összeállítás és tesztelés
 

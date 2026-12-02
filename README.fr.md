@@ -136,7 +136,7 @@ Catégories VideoNeat 1–14 (bandes-annonces) · 15 Favoris · **16 TROM** (les
 
 ## Licence
 
-MIT, voir [LICENSE](LICENSE). Police intégrée : Oswald, SIL OFL 1.1 (`src/fonts/OFL-Oswald.txt`, détails dans [NOTICE.md](NOTICE.md)).
+Apache-2.0, voir [LICENSE](LICENSE). Police intégrée : Oswald, SIL OFL 1.1 (`src/fonts/OFL-Oswald.txt`, détails dans [NOTICE.md](NOTICE.md)).
 
 ## Compilation et tests
 

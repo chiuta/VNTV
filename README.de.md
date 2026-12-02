@@ -136,7 +136,7 @@ VideoNeat-Kategorien 1–14 (Trailer) · 15 Favoriten · **16 TROM** (die vollst
 
 ## Lizenz
 
-MIT, siehe [LICENSE](LICENSE). Eingebettete Schriftart: Oswald, SIL OFL 1.1 (`src/fonts/OFL-Oswald.txt`, Details in [NOTICE.md](NOTICE.md)).
+Apache-2.0, siehe [LICENSE](LICENSE). Eingebettete Schriftart: Oswald, SIL OFL 1.1 (`src/fonts/OFL-Oswald.txt`, Details in [NOTICE.md](NOTICE.md)).
 
 ## Build und Tests
 

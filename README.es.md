@@ -136,7 +136,7 @@ Categorías de VideoNeat 1–14 (tráileres) · 15 Favoritos · **16 TROM** (los
 
 ## Licencia
 
-MIT, véase [LICENSE](LICENSE). Fuente incorporada: Oswald, SIL OFL 1.1 (`src/fonts/OFL-Oswald.txt`, detalles en [NOTICE.md](NOTICE.md)).
+Apache-2.0, véase [LICENSE](LICENSE). Fuente incorporada: Oswald, SIL OFL 1.1 (`src/fonts/OFL-Oswald.txt`, detalles en [NOTICE.md](NOTICE.md)).
 
 ## Compilación y pruebas
 

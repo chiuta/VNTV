@@ -136,7 +136,7 @@ Categorie VideoNeat 1–14 (trailer) · 15 Preferiti · **16 TROM** (i documenta
 
 ## Licenza
 
-MIT, vedi [LICENSE](LICENSE). Font incorporato: Oswald, SIL OFL 1.1 (`src/fonts/OFL-Oswald.txt`, dettagli in [NOTICE.md](NOTICE.md)).
+Apache-2.0, vedi [LICENSE](LICENSE). Font incorporato: Oswald, SIL OFL 1.1 (`src/fonts/OFL-Oswald.txt`, dettagli in [NOTICE.md](NOTICE.md)).
 
 ## Compilazione e test
 

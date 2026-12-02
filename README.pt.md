@@ -136,7 +136,7 @@ Categorias VideoNeat 1–14 (trailers) · 15 Favoritos · **16 TROM** (os docume
 
 ## Licença
 
-MIT, ver [LICENSE](LICENSE). Tipo de letra incorporado: Oswald, SIL OFL 1.1 (`src/fonts/OFL-Oswald.txt`, detalhes em [NOTICE.md](NOTICE.md)).
+Apache-2.0, ver [LICENSE](LICENSE). Tipo de letra incorporado: Oswald, SIL OFL 1.1 (`src/fonts/OFL-Oswald.txt`, detalhes em [NOTICE.md](NOTICE.md)).
 
 ## Compilação e testes
 
