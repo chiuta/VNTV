@@ -592,6 +592,26 @@ await test("Favorite: copie ostilă din localStorage (gazdă/adrese necontrolate
   await ctx.close();
 });
 
+await test("Accesibilitate: OSD anunțat, taburi bibliotecă cu tabindex rulant și săgeți", async () => {
+  const {ctx, page, errors} = await open();
+  ok(await page.evaluate(() => $("#osd").getAttribute("role") === "status" && $("#bstat").getAttribute("role") === "status"), "OSD și #bstat trebuie să fie regiuni status");
+  await page.evaluate(() => { renderLib(); });
+  const tabs = () => page.evaluate(() => [...document.querySelectorAll("#libtabs [data-tab]")].map(b => b.tabIndex + ":" + b.getAttribute("aria-selected")));
+  const t0 = await tabs();
+  ok(t0.filter(x => x.startsWith("0:")).length === 1 && t0.filter(x => x.startsWith("-1:")).length === t0.length - 1, "un singur tab în ordinea Tab: " + t0);
+  await page.focus("#libtabs [aria-selected=true]");
+  await page.keyboard.press("ArrowRight");
+  await until(page, () => document.querySelector("#libtabs [aria-selected=true]").dataset.tab !== "resume");
+  const t1 = await tabs();
+  ok(t1.join() !== t0.join() && t1.filter(x => x.startsWith("0:true")).length === 1, "săgeata dreapta mută selecția: " + t1);
+  await page.keyboard.press("End");
+  await until(page, () => document.querySelector("#libtabs [aria-selected=true]") === document.querySelector("#libtabs [data-tab]:last-child"));
+  await page.keyboard.press("Home");
+  await until(page, () => document.querySelector("#libtabs [aria-selected=true]") === document.querySelector("#libtabs [data-tab]"));
+  ok(!errors.length, "erori: " + errors.join(" | "));
+  await ctx.close();
+});
+
 await browser.close();
 const failed = results.filter(r => r[1] !== "OK");
 console.log(`\n${results.length - failed.length}/${results.length} teste trecute`);

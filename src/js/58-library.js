@@ -263,7 +263,7 @@ function renderLib(){
   /* redesenarea (la sfârșitul unei verificări, al unei reîmprospătări etc.) nu trebuie să șteargă ce tastează utilizatorul în câmpurile de adăugare */
   const typed = ["#nlName", "#subUrl"].map(sel => { const e = b.querySelector(sel); return e && {sel, v: e.value, f: e === document.activeElement, a: e.selectionStart, z: e.selectionEnd}; }).filter(Boolean);
   const tabs = [["resume", "libTabResume"], ["lists", "libTabLists"], ["links", "libTabLinks"]];
-  $("#libtabs").innerHTML = tabs.map(([k, n]) => `<button role="tab" class="${LIB.tab === k ? "on" : ""}" aria-selected="${LIB.tab === k}" data-tab="${k}">${esc(t(n))}</button>`).join("");
+  $("#libtabs").innerHTML = tabs.map(([k, n]) => `<button role="tab" class="${LIB.tab === k ? "on" : ""}" aria-selected="${LIB.tab === k}" tabindex="${LIB.tab === k ? 0 : -1}" data-tab="${k}">${esc(t(n))}</button>`).join("");
   b.innerHTML = LIB.tab === "resume" ? libResumeHTML() : LIB.tab === "lists" ? libListsHTML() : libLinksHTML();
   bindPick(b, sel => { const row = sel.closest("[data-hi]"); const h = row && HIST[+row.dataset.hi]; return h ? h.it : null; });
   need([...HIST.slice(0, 12).map(h => h.it.title), ...LISTS.slice(0, 10).flatMap(l => l.items.slice(0, 6).map(x => x.title))]);
@@ -388,3 +388,13 @@ $("#libbody").addEventListener("keydown", e => { var $c45, $c46, $c47;
 function openLib(){ openPanel("lib"); }
 $("#blib").onclick = openLib;
 $("#resumebox").onclick = () => { const r = resumables()[0]; if (r) resumeItem(r); };
+/* file de taburi: săgeți stânga/dreapta, Home/End (un singur tab în ordinea Tab; focusul urmează selecția) */
+$("#libtabs").addEventListener("keydown", e => {
+  const keys = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1, Home:"h", End:"e"};
+  if (!(e.key in keys) || e.ctrlKey || e.altKey || e.metaKey) return;
+  const tabs = [...document.querySelectorAll("#libtabs [data-tab]")], i = tabs.indexOf(e.target.closest("[data-tab]"));
+  if (i < 0) return;
+  e.preventDefault(); e.stopPropagation();
+  const d = keys[e.key], j = d === "h" ? 0 : d === "e" ? tabs.length - 1 : (i + d + tabs.length) % tabs.length;
+  tabs[j].click();
+});

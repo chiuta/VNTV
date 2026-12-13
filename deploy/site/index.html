@@ -6735,7 +6735,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 <meta name="app-offline" content="parțial: se deschide offline, dar fără videoneat.com și videos.trom.tf nu are ce reda">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Qg4h1W6fRfyUkGps9RdmcnrU/OqAmjD9KFrIGB5khw=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-iZPgyXLZEMi2Zhr3WWanJfPiHgq5B0O/5TqDZqmamfs=' 'sha256-RIm1lwLR98nNM3fkpqbz6WDzRqfaSWCKaQdBOzYBvuI=' 'sha256-PVYQhRqDRj+bB2uSDT+jhjjgl3XOOwTm25/z56n2u7k='; style-src 'unsafe-inline'; font-src data:; img-src https: http: data: blob:; media-src https: http: blob: data:; connect-src https: http:; frame-src https:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Qg4h1W6fRfyUkGps9RdmcnrU/OqAmjD9KFrIGB5khw=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-iZPgyXLZEMi2Zhr3WWanJfPiHgq5B0O/5TqDZqmamfs=' 'sha256-RIm1lwLR98nNM3fkpqbz6WDzRqfaSWCKaQdBOzYBvuI=' 'sha256-2wG5MRVCPDcJuURDTCN7LBFmfczTyyX7B3mbK7VYQeA='; style-src 'unsafe-inline'; font-src data:; img-src https: http: data: blob:; media-src https: http: blob: data:; connect-src https: http:; frame-src https:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7340,7 +7340,7 @@ input[type=range]{min-height:24px}
 
   <canvas id="static" width="160" height="90"></canvas>
   <div id="ident"><div><div class="vntv"><span class="vn">VN</span><span class="tv">TV</span></div><p data-i="ident"></p></div></div>
-  <div id="osd"><div class="n" id="osdn">01</div><div class="nm" id="osdnm"></div></div>
+  <div id="osd" role="status" aria-atomic="true"><div class="n" id="osdn">01</div><div class="nm" id="osdnm"></div></div>
   <button class="btn pri" id="unmute" data-i="unmute"></button>
 
   <div id="ctl">
@@ -7404,7 +7404,7 @@ input[type=range]{min-height:24px}
     <header><div class="vntv"><span class="vn">VN</span><span class="tv">TV</span></div><h2 data-i="browse"></h2><button class="x" data-close data-ia="close">×</button></header>
     <form class="gsearch" id="bform"><input id="bq" type="search" data-ip="browsePh" data-ia="browsePh" autocomplete="off"><button class="btn pri" data-i="search"></button></form>
     <div class="bcats" id="bcats"></div>
-    <div class="body" id="bbody"><div class="bstat" id="bstat"></div><div class="bgrid" id="bgrid"></div><div class="bmore"><button class="btn" id="bmore" data-i="moreB" hidden></button></div></div>
+    <div class="body" id="bbody"><div class="bstat" id="bstat" role="status"></div><div class="bgrid" id="bgrid"></div><div class="bmore"><button class="btn" id="bmore" data-i="moreB" hidden></button></div></div>
     <div id="bdet" hidden></div>
   </section>
 
@@ -8989,7 +8989,7 @@ function renderLib(){
   /* redesenarea (la sfârșitul unei verificări, al unei reîmprospătări etc.) nu trebuie să șteargă ce tastează utilizatorul în câmpurile de adăugare */
   const typed = ["#nlName", "#subUrl"].map(sel => { const e = b.querySelector(sel); return e && {sel, v: e.value, f: e === document.activeElement, a: e.selectionStart, z: e.selectionEnd}; }).filter(Boolean);
   const tabs = [["resume", "libTabResume"], ["lists", "libTabLists"], ["links", "libTabLinks"]];
-  $("#libtabs").innerHTML = tabs.map(([k, n]) => `<button role="tab" class="${LIB.tab === k ? "on" : ""}" aria-selected="${LIB.tab === k}" data-tab="${k}">${esc(t(n))}</button>`).join("");
+  $("#libtabs").innerHTML = tabs.map(([k, n]) => `<button role="tab" class="${LIB.tab === k ? "on" : ""}" aria-selected="${LIB.tab === k}" tabindex="${LIB.tab === k ? 0 : -1}" data-tab="${k}">${esc(t(n))}</button>`).join("");
   b.innerHTML = LIB.tab === "resume" ? libResumeHTML() : LIB.tab === "lists" ? libListsHTML() : libLinksHTML();
   bindPick(b, sel => { const row = sel.closest("[data-hi]"); const h = row && HIST[+row.dataset.hi]; return h ? h.it : null; });
   need([...HIST.slice(0, 12).map(h => h.it.title), ...LISTS.slice(0, 10).flatMap(l => l.items.slice(0, 6).map(x => x.title))]);
@@ -9114,6 +9114,16 @@ $("#libbody").addEventListener("keydown", e => { var $c45, $c46, $c47;
 function openLib(){ openPanel("lib"); }
 $("#blib").onclick = openLib;
 $("#resumebox").onclick = () => { const r = resumables()[0]; if (r) resumeItem(r); };
+/* file de taburi: săgeți stânga/dreapta, Home/End (un singur tab în ordinea Tab; focusul urmează selecția) */
+$("#libtabs").addEventListener("keydown", e => {
+  const keys = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1, Home:"h", End:"e"};
+  if (!(e.key in keys) || e.ctrlKey || e.altKey || e.metaKey) return;
+  const tabs = [...document.querySelectorAll("#libtabs [data-tab]")], i = tabs.indexOf(e.target.closest("[data-tab]"));
+  if (i < 0) return;
+  e.preventDefault(); e.stopPropagation();
+  const d = keys[e.key], j = d === "h" ? 0 : d === "e" ? tabs.length - 1 : (i + d + tabs.length) % tabs.length;
+  tabs[j].click();
+});
 
 /* ---- 60-ui.js ---- */
 /* =====================================================================

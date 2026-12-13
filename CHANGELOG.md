@@ -6,6 +6,7 @@ fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe ori
 
 ## Nepublicat
 
+- Accesibilitate: schimbarea canalului (numărul și numele din OSD) și starea răsfoirii sunt anunțate de cititoarele de ecran (`role="status"`); filele bibliotecii au `tabindex` rulant și se parcurg cu săgeți, Home și End. Test nou în `tests/run.mjs`.
 - Securitate: catalogul cerut prin `?index=…` în adresă este folosit doar în vizita curentă. Înainte era scris în preferințe și salvat la prima vizită, așa că o singură legătură primită de la altcineva înlocuia definitiv catalogul oficial cu unul ales de autorul legăturii (alte titluri și alte gazde video, sub aspectul VNTV). Catalogul introdus de spectator în Straturi → Avansat se păstrează ca până acum.
 - Securitate (addonul Stremio): limita de cereri pe adresă folosea prima adresă din `X-Forwarded-For`, pe care o alege clientul — un alt antet la fiecare cerere însemna nicio limită. Acum contează ultima adresă (cea adăugată de proxy); `TRUST_PROXY=0` ignoră antetul când addonul este expus direct. Două teste noi în `stremio-addon/test.js`.
 - Securitate CI: `ci.yml` declară `permissions: contents: read`; acțiunile sunt fixate pe SHA complet, iar `checkout` nu mai păstrează credențialele.

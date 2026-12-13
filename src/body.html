@@ -23,7 +23,7 @@
 
   <canvas id="static" width="160" height="90"></canvas>
   <div id="ident"><div><div class="vntv"><span class="vn">VN</span><span class="tv">TV</span></div><p data-i="ident"></p></div></div>
-  <div id="osd"><div class="n" id="osdn">01</div><div class="nm" id="osdnm"></div></div>
+  <div id="osd" role="status" aria-atomic="true"><div class="n" id="osdn">01</div><div class="nm" id="osdnm"></div></div>
   <button class="btn pri" id="unmute" data-i="unmute"></button>
 
   <div id="ctl">
@@ -87,7 +87,7 @@
     <header><div class="vntv"><span class="vn">VN</span><span class="tv">TV</span></div><h2 data-i="browse"></h2><button class="x" data-close data-ia="close">×</button></header>
     <form class="gsearch" id="bform"><input id="bq" type="search" data-ip="browsePh" data-ia="browsePh" autocomplete="off"><button class="btn pri" data-i="search"></button></form>
     <div class="bcats" id="bcats"></div>
-    <div class="body" id="bbody"><div class="bstat" id="bstat"></div><div class="bgrid" id="bgrid"></div><div class="bmore"><button class="btn" id="bmore" data-i="moreB" hidden></button></div></div>
+    <div class="body" id="bbody"><div class="bstat" id="bstat" role="status"></div><div class="bgrid" id="bgrid"></div><div class="bmore"><button class="btn" id="bmore" data-i="moreB" hidden></button></div></div>
     <div id="bdet" hidden></div>
   </section>
 
