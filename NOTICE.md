@@ -1,6 +1,6 @@
 # Notice
 
-**Code:** MIT licence (see each component). **Font:** Oswald, SIL Open Font License 1.1 (`src/fonts/OFL-Oswald.txt`).
+**Code:** Apache-2.0 licence (see each component). **Font:** Oswald, SIL Open Font License 1.1 (`src/fonts/OFL-Oswald.txt`).
 
 **Content:** VNTV hosts no video. It plays trailers that VideoNeat.com hosts on TROM's PeerTube instance
 (videos.trom.tf), and videos from PeerTube channels the viewer chooses. Trailers remain the property of their

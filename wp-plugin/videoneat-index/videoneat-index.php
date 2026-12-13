@@ -6,7 +6,7 @@
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Alexio (TROM volunteer)
- * License:           MIT
+ * License:           Apache-2.0
  * Text Domain:       videoneat-index
  *
  * Endpoints:
