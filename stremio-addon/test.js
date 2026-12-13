@@ -75,5 +75,11 @@ const ok = (n, c, g) => { console.log((c ? "✔ " : "✘ ") + `[${process.env.VN
   ok("/health", h.ok === true && h.version === "1.3.0" && h.catalog === (NOINDEX ? "wordpress" : "index"), h);
   const codes = []; for (let i = 0; i < 8; i++) codes.push((await call("/manifest.json")).code);
   ok("limita de cereri: 429 după 5 pe minut", codes.slice(0, 5).every(c => c === 200) && codes.slice(5).every(c => c === 429), codes);
+  // un client care trimite alt X-Forwarded-For la fiecare cerere NU primește câte o găleată nouă: contează doar ultima adresă (cea adăugată de proxy)
+  const spoof = i => new Promise(done => { const res = { h: {}, setHeader(k, v){ this.h[k] = v; }, writeHead(c){ this.c = c; }, end(){ done(this.c); } };
+    A.route({ method: "GET", url: "/manifest.json", headers: { host: "x", "x-forwarded-for": "10.1.1." + i + ", 7.7.7.7" }, socket: {} }, res); });
+  const sp = []; for (let i = 0; i < 8; i++) sp.push(await spoof(i));
+  ok("limita de cereri nu se ocolește schimbând X-Forwarded-For", sp.slice(0, 5).every(c => c === 200) && sp.slice(5).every(c => c === 429), sp);
+  ok("adresa clientului = ultima din X-Forwarded-For", A.clientIp({ headers: { "x-forwarded-for": "1.2.3.4, 5.6.7.8" }, socket: { remoteAddress: "127.0.0.1" } }) === "5.6.7.8");
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

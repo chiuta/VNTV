@@ -18,7 +18,7 @@ function fromIndex(o){
   };
 }
 async function loadIndex(){
-  const urls = [...new Set([P.indexUrl, ...DEFAULT_INDEX].filter(Boolean))];
+  const urls = [...new Set([URL_INDEX, P.indexUrl, ...DEFAULT_INDEX].filter(Boolean))];
   const fails = [];   // stare per sursă, afișată dacă și rezerva WordPress eșuează
   for (const u of urls){
     try{

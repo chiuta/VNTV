@@ -15,7 +15,8 @@
  *           INDEX_URL=https://www.videoneat.com/wp-json/videoneat/v1/index   (default)
  * Extra PeerTube channels with full, openly licensed videos (comma-separated):
  *           PEERTUBE_CHANNELS=https://instance.org/c/channel,https://other.org/a/account
- * Hardening: RATE_LIMIT=120 (requests per minute per IP, 0 = off) · CACHE_FILE=/data/translations.json
+ * Hardening: RATE_LIMIT=120 (requests per minute per IP, 0 = off) · TRUST_PROXY=0 (no reverse proxy in front: ignore X-Forwarded-For)
+ *            CACHE_FILE=/data/translations.json
  * Health check: GET /health
  */
 "use strict";
@@ -458,9 +459,18 @@ function bestLang(req) {
 /* simple per-IP rate limit (token bucket) */
 const RATE = process.env.RATE_LIMIT === undefined ? 120 : +process.env.RATE_LIMIT;
 const buckets = new Map();
+/* Client address for the rate limit. X-Forwarded-For is a list "client, proxy1, proxy2": everything except the LAST entry is
+   whatever the client chose to send; only the last one was appended by the reverse proxy in front of this server. The first
+   entry was used before, so sending a different X-Forwarded-For with every request gave each request a fresh bucket (no limit
+   at all). TRUST_PROXY=0: ignore the header and use the socket address (when the addon is reachable directly, without a proxy). */
+const TRUST_PROXY = process.env.TRUST_PROXY !== "0";
+function clientIp(req) {
+  const xff = TRUST_PROXY ? String(req.headers["x-forwarded-for"] || "").split(",").map(x => x.trim()).filter(Boolean) : [];
+  return (xff.length ? xff[xff.length - 1] : String(req.socket?.remoteAddress || "?")).slice(0, 64);
+}
 function allowed(req) {
   if (!RATE) return true;
-  const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "?").split(",")[0].trim();
+  const ip = clientIp(req);
   const now = Date.now(), b = buckets.get(ip) || { t: RATE, at: now };
   b.t = Math.min(RATE, b.t + (now - b.at) / 60000 * RATE); b.at = now;
   if (b.t < 1) { buckets.set(ip, b); return false; }
@@ -518,4 +528,4 @@ if (require.main === module) {
     .listen(PORT, () => console.log(`VideoNeat for Stremio: http://127.0.0.1:${PORT}/  (${LANGS.join(", ")})` +
       (TR_URL ? `\nAutomatic translation via ${TR_URL}` : "")));
 }
-module.exports = { loadPtNames, getIndex, translate, TRDISK, manifest, parseContent, text, catalog, meta, stream, route, fmtLen };
+module.exports = { clientIp, loadPtNames, getIndex, translate, TRDISK, manifest, parseContent, text, catalog, meta, stream, route, fmtLen };

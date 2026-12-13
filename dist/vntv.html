@@ -6732,7 +6732,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 <meta name="app-offline" content="parțial: se deschide offline, dar fără videoneat.com și videos.trom.tf nu are ce reda">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Qg4h1W6fRfyUkGps9RdmcnrU/OqAmjD9KFrIGB5khw=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-iZPgyXLZEMi2Zhr3WWanJfPiHgq5B0O/5TqDZqmamfs=' 'sha256-RIm1lwLR98nNM3fkpqbz6WDzRqfaSWCKaQdBOzYBvuI=' 'sha256-tmAQNk6t/F5IeSrSA3CcAbUNERDPXCoRDcX+Aq+5eYY='; style-src 'unsafe-inline'; font-src data:; img-src https: http: data: blob:; media-src https: http: blob: data:; connect-src https: http:; frame-src https:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Qg4h1W6fRfyUkGps9RdmcnrU/OqAmjD9KFrIGB5khw=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-iZPgyXLZEMi2Zhr3WWanJfPiHgq5B0O/5TqDZqmamfs=' 'sha256-RIm1lwLR98nNM3fkpqbz6WDzRqfaSWCKaQdBOzYBvuI=' 'sha256-A4Q+9cIjOAzBYmdKAf/isy7fKzV9mNEineQKyiUcCvs='; style-src 'unsafe-inline'; font-src data:; img-src https: http: data: blob:; media-src https: http: blob: data:; connect-src https: http:; frame-src https:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7483,6 +7483,9 @@ if (P.net !== "p2p") P.net = "direct";            // implicit: redare directă d
 // canalul implicit cu documentarele TROM (complete, trade-free), adăugat o singură dată; spectatorul îl poate elimina
 const TROM_SRC = {host:"videos.trom.tf", kind:"video-channels", handle:"trom", name:"TROM"};
 if (!P.srcInit){ if (!P.sources.some(s => s.host === TROM_SRC.host && s.handle === TROM_SRC.handle)) P.sources.unshift(Object.assign({}, TROM_SRC)); P.srcInit = 1; }
+// Catalogul cerut prin ?index=… este valabil DOAR în vizita curentă: nu intră în P, deci nu ajunge în preferințele salvate.
+// (Înainte se scria în P.indexUrl și era salvat la primul savePrefs(): o singură legătură primită de la altcineva schimba definitiv sursa catalogului.)
+let URL_INDEX = "";
 // parametri din adresă (legături directe și modul chioșc): ?ch=3&lang=ro&preset=cinema&sync=1&net=p2p&muted=1
 (function urlPrefs(){
   const l = QS.get("lang"); if (l) P.lang = l;
@@ -7493,7 +7496,7 @@ if (!P.srcInit){ if (!P.sources.some(s => s.host === TROM_SRC.host && s.handle =
   if (QS.has("muted")) P.muted = QS.get("muted") !== "0"; else if (KIOSK) P.muted = true;
   const pr = QS.get("preset"); if (pr && PRESETS[pr]) Object.assign(O, PRESETS[pr].o);
   if (QS.has("subs")) O.subs = QS.get("subs") !== "0" ? 1 : 0;   // ?subs=0 oprește subtitrările pentru această vizită
-  if (QS.has("index")){ const u = safeUrl(QS.get("index")); if (u && u.startsWith("https:")) P.indexUrl = u; }   // doar HTTPS; o legătură ostilă nu poate impune o sursă de catalog nesigură
+  if (QS.has("index")){ const u = safeUrl(QS.get("index")); if (u && u.startsWith("https:")) URL_INDEX = u; }   // doar HTTPS și doar pentru această vizită (vezi URL_INDEX)
 })();
 if (!I18N[P.lang]) P.lang = "en";
 function savePrefs(){ store.set("prefs", P); }
@@ -7739,7 +7742,7 @@ function fromIndex(o){
   };
 }
 async function loadIndex(){
-  const urls = [...new Set([P.indexUrl, ...DEFAULT_INDEX].filter(Boolean))];
+  const urls = [...new Set([URL_INDEX, P.indexUrl, ...DEFAULT_INDEX].filter(Boolean))];
   const fails = [];   // stare per sursă, afișată dacă și rezerva WordPress eșuează
   for (const u of urls){
     try{

@@ -46,6 +46,9 @@ if (P.net !== "p2p") P.net = "direct";            // implicit: redare directă d
 // canalul implicit cu documentarele TROM (complete, trade-free), adăugat o singură dată; spectatorul îl poate elimina
 const TROM_SRC = {host:"videos.trom.tf", kind:"video-channels", handle:"trom", name:"TROM"};
 if (!P.srcInit){ if (!P.sources.some(s => s.host === TROM_SRC.host && s.handle === TROM_SRC.handle)) P.sources.unshift(Object.assign({}, TROM_SRC)); P.srcInit = 1; }
+// Catalogul cerut prin ?index=… este valabil DOAR în vizita curentă: nu intră în P, deci nu ajunge în preferințele salvate.
+// (Înainte se scria în P.indexUrl și era salvat la primul savePrefs(): o singură legătură primită de la altcineva schimba definitiv sursa catalogului.)
+let URL_INDEX = "";
 // parametri din adresă (legături directe și modul chioșc): ?ch=3&lang=ro&preset=cinema&sync=1&net=p2p&muted=1
 (function urlPrefs(){
   const l = QS.get("lang"); if (l) P.lang = l;
@@ -56,7 +59,7 @@ if (!P.srcInit){ if (!P.sources.some(s => s.host === TROM_SRC.host && s.handle =
   if (QS.has("muted")) P.muted = QS.get("muted") !== "0"; else if (KIOSK) P.muted = true;
   const pr = QS.get("preset"); if (pr && PRESETS[pr]) Object.assign(O, PRESETS[pr].o);
   if (QS.has("subs")) O.subs = QS.get("subs") !== "0" ? 1 : 0;   // ?subs=0 oprește subtitrările pentru această vizită
-  if (QS.has("index")){ const u = safeUrl(QS.get("index")); if (u && u.startsWith("https:")) P.indexUrl = u; }   // doar HTTPS; o legătură ostilă nu poate impune o sursă de catalog nesigură
+  if (QS.has("index")){ const u = safeUrl(QS.get("index")); if (u && u.startsWith("https:")) URL_INDEX = u; }   // doar HTTPS și doar pentru această vizită (vezi URL_INDEX)
 })();
 if (!I18N[P.lang]) P.lang = "en";
 function savePrefs(){ store.set("prefs", P); }

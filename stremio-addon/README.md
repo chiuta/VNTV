@@ -32,6 +32,7 @@ Each becomes a catalog "PeerTube — <channel name>" whose streams are the full 
 ### Operations
 * `GET /health` — status (catalog source, number of titles, PeerTube channels, translation on/off, uptime).
 * `RATE_LIMIT=120` — requests per minute per IP (default 120, `0` turns it off). Excess requests get HTTP 429.
+* `TRUST_PROXY=0` — set it when the addon is reachable directly, with no reverse proxy in front: the rate limit then uses the socket address and ignores `X-Forwarded-For`. By default the limit uses the **last** address in `X-Forwarded-For` (the one your reverse proxy appended); addresses a client puts in that header itself are ignored.
 * `CACHE_FILE=/data/translations.json` — keeps LibreTranslate results across restarts (saved every minute).
   At most 4 translation requests run at the same time, for all clients together.
 
