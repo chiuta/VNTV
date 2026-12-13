@@ -98,6 +98,7 @@ A kódban ellenőrizve:
 
 - Az alkalmazás a `videoneat.com` és a `videos.trom.tf` elérhetőségétől függ; ezek nélkül nincs mit lejátszania.
 - Az előzetesek a gyártóké (PBS, BBC és mások), és felfedezési céllal jelennek meg, a hivatalos forrásra mutató hivatkozással. Tartalom eltávolításához: [TROM](https://www.tromsite.com/contact/); ami eltűnik a VideoNeat / videos.trom.tf oldalról, az a VNTV-ből is eltűnik. A VNTV nem mutat torrent-/magnetfájlokat, és nem is hivatkozik rájuk.
+- **A VNTV nem tárol és nem terjeszt semmit:** az előzeteseket a fent megnevezett gazdagépről streameli (a TROM `videos.trom.tf` PeerTube-példánya, vagy az általad hozzáadott PeerTube-csatorna), a VNTV nem másolja őket. Az alkalmazás a böngésző gyorsítótárában csak saját fájljait és a katalógus metaadatait (címek, hivatkozások) tartja; videófájl nem kerül mentésre. A VNTV nem ágyazza be a PBS/BBC oldalait: a másolatok a PeerTube-gazdagépen vannak, amelynek engedélye nem dokumentált (lásd fent).
 - Az automatikus fordítások tévedhetnek; az eredetit bármikor megtekintheted.
 - A képernyőképek és az automatizált tesztek szimulált adatokat használnak; a valódi eszközökön (TV, iOS, Cast) való működést a `docs/TESTING.md` szerint kell ellenőrizni.
 - A P2P, az AirPlay és a Cast elérhetősége böngészőnként és eszközönként eltér.

@@ -98,6 +98,7 @@ Categorías de VideoNeat 1–14 (tráileres) · 15 Favoritos · **16 TROM** (los
 
 - La aplicación depende de la disponibilidad de `videoneat.com` y `videos.trom.tf`; sin ellos no tiene nada que reproducir.
 - Los tráileres pertenecen a sus productores (PBS, BBC y otros) y se muestran para su descubrimiento, con enlace a la fuente oficial. Para la retirada de contenido: [TROM](https://www.tromsite.com/contact/); lo que desaparece de VideoNeat / videos.trom.tf desaparece también de VNTV. VNTV no muestra ni remite a archivos torrent/magnet.
+- **VNTV no almacena ni redistribuye nada:** los tráileres se reproducen en streaming desde el anfitrión indicado arriba (la instancia PeerTube de TROM `videos.trom.tf`, o el canal PeerTube que añadas), no los copia VNTV. La aplicación solo guarda en la caché del navegador sus propios archivos y los metadatos del catálogo (títulos, enlaces); no se guarda ningún archivo de vídeo. VNTV no incrusta los sitios de PBS/BBC: las copias están en el anfitrión PeerTube, cuya autorización no está documentada (véase arriba).
 - Las traducciones automáticas pueden equivocarse; siempre puedes ver el original.
 - Las capturas de pantalla y las pruebas automáticas usan datos simulados; el funcionamiento en dispositivos reales (TV, iOS, Cast) debe verificarse según `docs/TESTING.md`.
 - La disponibilidad de P2P, AirPlay y Cast difiere entre navegadores y dispositivos.

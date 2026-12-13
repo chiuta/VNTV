@@ -7,6 +7,8 @@
 producers (PBS, BBC and others) and are shown for discovery, with a link to the official source. VNTV never shows or
 links torrent/magnet files.
 
+**No storage or redistribution by VNTV:** the trailers are streamed from the host named above, not copied by VNTV; the app (service worker, browser cache) stores only its own files and the catalogue metadata (titles, links), never video files. The app does not embed PBS or BBC sites: the copies are held by the PeerTube host (see the status clarification below).
+
 **Takedown and problems:** if you own content shown in VNTV and want it removed, contact TROM
 (https://www.tromsite.com/contact/) — removing it from VideoNeat or videos.trom.tf removes it from VNTV automatically.
 

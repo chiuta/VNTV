@@ -98,6 +98,7 @@ Catégories VideoNeat 1–14 (bandes-annonces) · 15 Favoris · **16 TROM** (les
 
 - L'application dépend de la disponibilité de `videoneat.com` et de `videos.trom.tf` ; sans eux, elle n'a rien à lire.
 - Les bandes-annonces appartiennent à leurs producteurs (PBS, BBC et d'autres) et sont présentées pour la découverte, avec un lien vers la source officielle. Pour un retrait de contenu : [TROM](https://www.tromsite.com/contact/) ; ce qui disparaît de VideoNeat / videos.trom.tf disparaît aussi de VNTV. VNTV ne montre pas de fichiers torrent/magnet et n'y renvoie pas.
+- **VNTV ne stocke ni ne redistribue rien :** les bandes-annonces sont diffusées en flux depuis l'hôte indiqué ci-dessus (l'instance PeerTube de TROM `videos.trom.tf`, ou la chaîne PeerTube que vous ajoutez), et non copiées par VNTV. L'appli ne garde dans le cache du navigateur que ses propres fichiers et les métadonnées du catalogue (titres, liens) ; aucun fichier vidéo n'est enregistré. VNTV n'intègre pas les sites de PBS/BBC : les copies sont chez l'hôte PeerTube, dont l'autorisation n'est pas documentée (voir plus haut).
 - Les traductions automatiques peuvent être erronées ; vous pouvez toujours voir l'original.
 - Les captures d'écran et les tests automatisés utilisent des données simulées ; le fonctionnement sur appareils réels (TV, iOS, Cast) doit être vérifié selon `docs/TESTING.md`.
 - La disponibilité du P2P, d'AirPlay et de Cast diffère selon les navigateurs et les appareils.

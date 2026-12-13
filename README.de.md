@@ -98,6 +98,7 @@ VideoNeat-Kategorien 1–14 (Trailer) · 15 Favoriten · **16 TROM** (die vollst
 
 - Die App hängt von der Verfügbarkeit von `videoneat.com` und `videos.trom.tf` ab; ohne sie hat sie nichts abzuspielen.
 - Die Trailer gehören ihren Produzenten (PBS, BBC und andere) und werden zur Entdeckung gezeigt, mit einem Link zur offiziellen Quelle. Für die Entfernung von Inhalten: [TROM](https://www.tromsite.com/contact/); was von VideoNeat / videos.trom.tf verschwindet, verschwindet auch aus VNTV. VNTV zeigt keine Torrent-/Magnet-Dateien und verweist nicht darauf.
+- **VNTV speichert und verbreitet nichts:** Die Trailer werden vom oben genannten Host gestreamt (TROMs PeerTube-Instanz `videos.trom.tf` oder der PeerTube-Kanal, den du hinzufügst), nicht von VNTV kopiert. Die App legt im Browser-Cache nur ihre eigenen Dateien und die Katalog-Metadaten (Titel, Links) ab; es wird keine Videodatei gespeichert. VNTV bettet die Seiten von PBS/BBC nicht ein: Die Kopien liegen beim PeerTube-Host, dessen Erlaubnis nicht dokumentiert ist (siehe oben).
 - Automatische Übersetzungen können falsch sein; du kannst jederzeit das Original sehen.
 - Die Screenshots und die automatisierten Tests verwenden simulierte Daten; der Betrieb auf echten Geräten (TV, iOS, Cast) muss gemäß `docs/TESTING.md` überprüft werden.
 - Die Verfügbarkeit von P2P, AirPlay und Cast unterscheidet sich je nach Browser und Gerät.
