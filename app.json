@@ -34,8 +34,8 @@
   "storageKeys": [
     "vntv."
   ],
-  "sizeBytes": 924398,
-  "sha256": "7c96403b6ad1e3ae814ea3f56af45c6b943e4c1e5fc81470c60a55b24341c3f2",
+  "sizeBytes": 926013,
+  "sha256": "7a2d09f3170eec2748150535bb6e90cbd7fde8f321158f8e79875f7f1dc317c9",
   "csp": {
     "present": true,
     "directives": {
