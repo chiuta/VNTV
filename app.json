@@ -34,8 +34,8 @@
   "storageKeys": [
     "vntv."
   ],
-  "sizeBytes": 894807,
-  "sha256": "06ec2a8d49fdf0e311826017e51895b9ff3612914138d246ed26f060cc2626af",
+  "sizeBytes": 924211,
+  "sha256": "6814355468d2eb23df777e88c303342622a2831470a7cb284d64f8534d1e9a19",
   "csp": {
     "present": true,
     "directives": {
@@ -83,6 +83,7 @@
       "share",
       "ux",
       "label",
+      "quality",
       "bundle",
       "qr",
       "p2p",
@@ -102,6 +103,7 @@
       "share",
       "ux",
       "label",
+      "quality",
       "bundle",
       "qr",
       "p2p",
