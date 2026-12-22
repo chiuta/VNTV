@@ -34,13 +34,13 @@
   "storageKeys": [
     "vntv."
   ],
-  "sizeBytes": 926013,
-  "sha256": "6d2dc7a23a661913a5b551e5e092c865c671670c4377c4029610055f08e8abd7",
+  "sizeBytes": 928451,
+  "sha256": "9ebb45f4726aecbebdc6c3951d94b8a95bd23bc49c054c6af7b008e7b9ce48a9",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×5",
+      "script-src": "sha256×6",
       "style-src": "'unsafe-inline'",
       "font-src": "data:",
       "img-src": "https: http: data: blob:",
