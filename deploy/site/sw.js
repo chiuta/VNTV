@@ -1,7 +1,7 @@
 /* VNTV — lucru offline (doar pentru varianta găzduită).
    Aplicația (index.html, manifest, pictograme) se păstrează local; catalogul se reîmprospătează în fundal;
    videourile și API-urile PeerTube merg mereu direct la rețea, nu se stochează. */
-const CACHE = "vntv-3.1.3.u1";
+const CACHE = "vntv-3.1.4.u1";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png", "icons/favicon-64.png"];
 /*fff-upd*/self.addEventListener('message',function(e){if(e.data&&(e.data==='SKIP_WAITING'||e.data.type==='SKIP_WAITING'))self.skipWaiting();});
 self.addEventListener('fetch',function(e){var u=new URL(e.request.url);if(e.request.method==='GET'&&u.origin===self.location.origin&&u.pathname.endsWith('/version.json')){e.stopImmediatePropagation();e.respondWith(fetch(e.request,{cache:'no-store'}));}});
