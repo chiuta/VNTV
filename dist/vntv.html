@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script id="slug-fix">/* slugul a avut majuscule din 18 dec. 2026: copiază o singură dată datele salvate atunci sub slugul cu litere mici; nu suprascrie și nu șterge nimic */try{(function(C,L){var s=localStorage,M='slugfix.'+L;if(s.getItem(M))return;var P=[[C+'.',L+'.'],['fff.'+C+'.','fff.'+L+'.'],['fff.ab.'+C,'fff.ab.'+L]],ok=true;Object.keys(s).forEach(function(k){P.forEach(function(p,i){if(i<2?k.indexOf(p[0])!==0:k!==p[0])return;var d=p[1]+k.slice(p[0].length);if(k==='fff.'+C+'.__mt'||s.getItem(d)!==null)return;var v=s.getItem(k);if(k==='fff.'+C+'.__keys')v=v.split('"'+C+'.').join('"'+L+'.').split('"fff.'+C+'.').join('"fff.'+L+'.');try{s.setItem(d,v)}catch(e){ok=false}})});if(ok)s.setItem(M,'1')})('VNTV','vntv')}catch(e){}</script>
 <!--fff:kit:start v=1 modules=core,store,dialog,exit,view,a11y,share,ux,label,quality,bundle,qr,p2p,sync,history-->
-<meta name="fff-app" content="VNTV">
+<meta name="fff-app" content="vntv">
 <meta name="fff-modules" content="core,store,dialog,exit,view,a11y,share,ux,label,quality,bundle,qr,p2p,sync,history">
 <style id="fff-style">/* fff-kit · stil comun (prefix fff-). Nu modifică stilul aplicației gazdă. */
 [data-fff-label]{cursor:pointer;text-decoration:underline;text-decoration:underline dotted;text-underline-offset:3px}
@@ -6964,7 +6965,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 <meta name="app-offline" content="parțial: se deschide offline, dar fără videoneat.com și videos.trom.tf nu are ce reda">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RB0/yUMidIgW8D0CgMVzwQ9hppG/jN+UN/9BaLGlHIY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-lSn4kPPvhCK/+KojdWNjPfDMCK8/Xqtg68lbvmMlxVM=' 'sha256-RIm1lwLR98nNM3fkpqbz6WDzRqfaSWCKaQdBOzYBvuI=' 'sha256-ngHpF9M8mf12zbfqiUooHqT593gthfj1gvCWxJfNJTw=' 'sha256-A4Q+9cIjOAzBYmdKAf/isy7fKzV9mNEineQKyiUcCvs='; style-src 'unsafe-inline'; font-src data:; img-src https: http: data: blob:; media-src https: http: blob: data:; connect-src https: http:; frame-src https:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lqRW8uhnTjtXr9u7P0yISxy1w1tkRSSKWCVqJp0EIvE=' 'sha256-RB0/yUMidIgW8D0CgMVzwQ9hppG/jN+UN/9BaLGlHIY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-lSn4kPPvhCK/+KojdWNjPfDMCK8/Xqtg68lbvmMlxVM=' 'sha256-RIm1lwLR98nNM3fkpqbz6WDzRqfaSWCKaQdBOzYBvuI=' 'sha256-ngHpF9M8mf12zbfqiUooHqT593gthfj1gvCWxJfNJTw=' 'sha256-A4Q+9cIjOAzBYmdKAf/isy7fKzV9mNEineQKyiUcCvs='; style-src 'unsafe-inline'; font-src data:; img-src https: http: data: blob:; media-src https: http: blob: data:; connect-src https: http:; frame-src https:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">

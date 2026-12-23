@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script id="slug-fix">/* slugul a avut majuscule din 18 dec. 2026: copiază o singură dată datele salvate atunci sub slugul cu litere mici; nu suprascrie și nu șterge nimic */try{(function(C,L){var s=localStorage,M='slugfix.'+L;if(s.getItem(M))return;var P=[[C+'.',L+'.'],['fff.'+C+'.','fff.'+L+'.'],['fff.ab.'+C,'fff.ab.'+L]],ok=true;Object.keys(s).forEach(function(k){P.forEach(function(p,i){if(i<2?k.indexOf(p[0])!==0:k!==p[0])return;var d=p[1]+k.slice(p[0].length);if(k==='fff.'+C+'.__mt'||s.getItem(d)!==null)return;var v=s.getItem(k);if(k==='fff.'+C+'.__keys')v=v.split('"'+C+'.').join('"'+L+'.').split('"fff.'+C+'.').join('"fff.'+L+'.');try{s.setItem(d,v)}catch(e){ok=false}})});if(ok)s.setItem(M,'1')})('VNTV','vntv')}catch(e){}</script>
 <!--fff:kit:start v=1 modules=core,store,dialog,exit,view,ux,label,bundle,qr,p2p,sync,history-->
 <meta name="fff-app" content="vntv">
 <meta name="fff-modules" content="core,store,dialog,exit,view,ux,label,bundle,qr,p2p,sync,history">
