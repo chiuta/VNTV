@@ -74,7 +74,9 @@ const hosted = build("hosted", `<link rel="manifest" href="manifest.webmanifest"
 <link rel="apple-touch-icon" id="appleicon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">`);
 fs.writeFileSync(path.join(root, "deploy/site/index.html"), hosted);
-fs.writeFileSync(path.join(root, "deploy/site/sw.js"), rd("src/sw.template.js").split("{{VERSION}}").join(pkg.version));
+// cheia de cache poartă hash-ul paginii găzduite (ca tools/upgrade-upd.mjs din hub): orice republicare schimbă sw.js, deci bara «versiune nouă» apare
+const buildId = crypto.createHash("sha256").update(hosted, "utf8").digest("hex").slice(0, 8);
+fs.writeFileSync(path.join(root, "deploy/site/sw.js"), rd("src/sw.template.js").split("{{VERSION}}").join(pkg.version).split("{{BUILD}}").join(buildId));
 // rădăcina (GitHub Pages) servește varianta găzduită, ca service worker-ul și manifestul să existe cu adevărat
 fs.writeFileSync(path.join(root, "index.html"), hosted);
 fs.copyFileSync(path.join(root, "deploy/site/sw.js"), path.join(root, "sw.js"));
