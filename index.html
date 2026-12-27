@@ -7062,7 +7062,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 <meta name="app-offline" content="parțial: se deschide offline, dar fără videoneat.com și videos.trom.tf nu are ce reda">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lqRW8uhnTjtXr9u7P0yISxy1w1tkRSSKWCVqJp0EIvE=' 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YOXtliafEo00eCEz5wBztZGe8AQywGmkcA1G7T2Ab2A=' 'sha256-RIm1lwLR98nNM3fkpqbz6WDzRqfaSWCKaQdBOzYBvuI=' 'sha256-U/IDqUhzvQvuAO0aySOjweiYBVX7NSHV69DBTiQOtkI=' 'sha256-JwCnXxMiw1YwFkiMB61/CQKhXhAlb2S9IcJAyu1T8XI='; style-src 'unsafe-inline'; font-src data:; img-src https: http: data: blob:; media-src https: http: blob: data:; connect-src https: http:; frame-src https:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lqRW8uhnTjtXr9u7P0yISxy1w1tkRSSKWCVqJp0EIvE=' 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YOXtliafEo00eCEz5wBztZGe8AQywGmkcA1G7T2Ab2A=' 'sha256-RIm1lwLR98nNM3fkpqbz6WDzRqfaSWCKaQdBOzYBvuI=' 'sha256-U/IDqUhzvQvuAO0aySOjweiYBVX7NSHV69DBTiQOtkI=' 'sha256-AFfz84lh33AmBM3peDcoIcdgZoUUaHOhfJWTPLph61Q='; style-src 'unsafe-inline'; font-src data:; img-src https: http: data: blob:; media-src https: http: blob: data:; connect-src https: http:; frame-src https:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8539,6 +8539,7 @@ async function play(i, opt = {}){ var $c28, $c29;
   }
   if (i < 0) i = S.items.length - 1;
   if (S.live && opt.offset === undefined){ i = liveCatchUp(i); }
+  histStop();                                                     // poziția titlului anterior se salvează înainte de schimbarea sursei
   const offset = (($c28 = opt.offset) != null ? $c28 : (S.live ? liveOffset(i) : 0));
   S.idx = i; const it = S.items[i]; const tok = ++S.playTok; S.clipCount++;
   if (opt.auto && isBadVid(it)){                                  // clip care a eșuat de curând: îl sărim fără să așteptăm (programul sincronizat rămâne neschimbat)

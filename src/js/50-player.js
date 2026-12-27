@@ -85,6 +85,7 @@ async function play(i, opt = {}){ var $c28, $c29;
   }
   if (i < 0) i = S.items.length - 1;
   if (S.live && opt.offset === undefined){ i = liveCatchUp(i); }
+  histStop();                                                     // poziția titlului anterior se salvează înainte de schimbarea sursei
   const offset = (($c28 = opt.offset) != null ? $c28 : (S.live ? liveOffset(i) : 0));
   S.idx = i; const it = S.items[i]; const tok = ++S.playTok; S.clipCount++;
   if (opt.auto && isBadVid(it)){                                  // clip care a eșuat de curând: îl sărim fără să așteptăm (programul sincronizat rămâne neschimbat)
