@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "vntv",
   "name": "VNTV — VideoNeat TV",
-  "version": "3.2.0",
-  "updated": "2026-12-26",
+  "version": "3.2.1",
+  "updated": "2026-12-27",
   "description": "VNTV — a non-stop, trade-free science TV channel built from the VideoNeat.com collection.",
   "egress": [
     {
@@ -34,8 +34,8 @@
   "storageKeys": [
     "vntv."
   ],
-  "sizeBytes": 936400,
-  "sha256": "54870f4b6e44f5739cc648bfcf9152b1e022a96bd4c7994fb5527dad63e81b0f",
+  "sizeBytes": 937159,
+  "sha256": "983d2917709191d61ca0f73f410a01177d66b3dff3c1baeeb0f549bbd3e606b1",
   "csp": {
     "present": true,
     "directives": {
@@ -92,7 +92,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.3",
+    "version": "1.8.4",
     "modules": [
       "core",
       "store",
