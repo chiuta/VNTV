@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2.2 — 2026-12-27
+
+- Istoric: poziția titlului anterior nu mai e suprascrisă la schimbarea clipului
+- fff-kit 1.8.5: bara de zoom nu mai acoperă controale; anularea importului și sincronizarea nu mai pierd date.
+
 ## 3.2.1 — 2026-12-27
 
 - «Șterge datele aplicației» golește acum și istoricul (instantaneele locale): la ștergerea cu reîncărcare, datele șterse rămâneau în „mașina timpului” (fff-kit 1.8.4). Dacă ai șters datele înainte de această versiune, apasă butonul încă o dată.
